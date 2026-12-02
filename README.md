@@ -17,8 +17,8 @@ This is my BSc (Hons) Computer Science final-year project at the University of W
 
 **LLM evaluation (Phase 2).** I compared Llama 3.1 8B and Mistral 7B on 10 engines, each with and without retrieval (40 runs in total, see `results/eval_results_v3.csv`).
 
-- Retrieval on its own introduced unwanted instrument-check advice in 10 of 20 runs (0 of 20 without retrieval). The cause was a troubleshooting table in the handbook that dominated the search results.
-- A keyword guardrail removed most of this. Health bands stopped the model from over-alarming on healthy engines.
+- In the first evaluation run (`results/eval_results.csv`), retrieval on its own introduced unwanted instrument-check advice in 10 of 20 runs (0 of 20 without retrieval). The cause was a troubleshooting table in the handbook that dominated the search results.
+- A keyword guardrail removed most of this: in the final run, 8 retrieval answers contained it before the guardrail and 1 after. Health bands stopped the model from over-alarming on healthy engines.
 - Best setup (**Llama 3.1 + retrieval + guardrail**): the correct direction in 30 of 30 checks, no instrument actions left, all 5 healthy engines handled correctly and no contradictory answers.
 - Mistral 7B produced contradictory or leaked-format answers in 13 of 20 runs; Llama produced none.
 
