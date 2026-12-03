@@ -60,11 +60,11 @@ The dataset, knowledge documents, model weights and FAISS index are not in this 
 
 ## Status
 
-Phases 1 and 2 are done and the Streamlit interface is built. Still to do: manual scoring of the evaluation answers and the dissertation write-up.
+Phases 1 and 2 are done and the Streamlit interface is built. Still to do: manual scoring of the evaluation answers and the dissertation write up.
 
 ## Reference
 
-Saxena, A., Goebel, K., Simon, D. and Eklund, N. (2008) 'Damage propagation modeling for aircraft engine run-to-failure simulation', *2008 International Conference on Prognostics and Health Management*, IEEE.
+Saxena, A., Goebel, K., Simon, D. and Eklund, N. (2008) 'Damage propagation modeling for aircraft engine run to failure simulation', *2008 International Conference on Prognostics and Health Management*, IEEE.
 
 ## Licence
 
