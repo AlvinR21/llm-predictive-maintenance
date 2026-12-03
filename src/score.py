@@ -4,10 +4,8 @@
     python src/score.py --tag v2            score a different evaluation run
 
 For each answer it shows: the engine, its key sensors, the FULL text of every retrieved
-passage, and the answer. You type the scores; it saves after every row, so you can stop
+passage, and the answer. Type the scores; it saves after every row, so now It can stop
 (type q) and carry on later - rows you have already scored are skipped.
-
-The judging is yours. This script only displays things and does the bookkeeping.
 """
 import csv
 import json
