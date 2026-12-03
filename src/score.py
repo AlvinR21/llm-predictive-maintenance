@@ -1,11 +1,7 @@
-"""
-    python src/score.py                     score the Llama 3.1 + RAG rows of v3 first
-    python src/score.py --all               then every other unscored row
-    python src/score.py --tag v2            score a different evaluation run
+"""I use this to manually score the evaluation answers, one simple question at a time.
 
-For each answer it shows: the engine, its key sensors, the FULL text of every retrieved
-passage, and the answer. Type the scores; it saves after every row, so now It can stop
-(type q) and carry on later - rows you have already scored are skipped.
+Usage: python src/score.py  (--all for every row, --tag v2 for another run).
+I type q to save and stop, and run it again to carry on.
 """
 import csv
 import json
@@ -19,22 +15,17 @@ tag = args[args.index("--tag") + 1] if "--tag" in args else "v3"
 csv_path = Path(f"results/eval_results_{tag}.csv")
 json_path = Path(f"results/eval_full_{tag}.json")
 
-RUBRIC = """
-SCORING RUBRIC (keep it the same for every row)
-  Relevant passages 0-4 : how many of the passages help explain THIS engine's problem
-                          or what to do about it
-  Citations             : y = every cited passage says what the answer claims
-                          p = some do (partly)      n = none do
-  Each action 0-2       : 2 = specific action that fits the symptoms
-                          1 = vague (monitor, analyse data, consult manual)
-                          0 = wrong / not supported by the sensor data
-                          (HEALTHY engine, predicted RUL 100+: "routine monitoring"
-                           IS the right action -> 2; an urgent repair -> 0)
-"""
-
 rows = list(csv.DictReader(open(csv_path)))
 fields = list(rows[0].keys())
 full = {(str(r["engine"]), r["model"], r["condition"]): r for r in json.load(open(json_path))}
+
+
+class Stop(Exception):
+    pass
+
+
+class Skip(Exception):
+    pass
 
 
 def save():
@@ -44,21 +35,24 @@ def save():
         w.writerows(rows)
 
 
-def wrap(text, indent="    "):
+def wrap(text, indent="      "):
     return textwrap.fill(" ".join(text.split()), width=100,
                          initial_indent=indent, subsequent_indent=indent)
 
 
 def ask(question, valid):
-    """Keep asking until the answer is one of `valid` (or q / s)."""
     while True:
         try:
-            a = input(f"{question} ").strip().lower()
+            a = input(f"  >> {question} ").strip().lower()
         except (EOFError, KeyboardInterrupt):
-            return "q"
-        if a in ("q", "s") or a in valid:
+            raise Stop
+        if a == "q":
+            raise Stop
+        if a == "s":
+            raise Skip
+        if a in valid:
             return a
-        print(f"    Please type one of: {', '.join(valid)}   (s = skip row, q = quit)")
+        print(f"     Please type one of: {' / '.join(valid)}   (s = skip this row, q = save and stop)")
 
 
 def actions_of(answer):
@@ -71,79 +65,114 @@ def scored(r):
     return r["MANUAL_action_quality_0to2"].strip() != ""
 
 
-# Llama 3.1 + RAG first (the chosen configuration), then the rest if --all
+def line(char="-"):
+    print(char * 100)
+
+
 order = [r for r in rows if r["model"] == "llama3.1" and r["condition"] == "rag"]
 if "--all" in args:
     order += [r for r in rows if r not in order]
-
 todo = [r for r in order if not scored(r)]
-print(RUBRIC)
-print(f"{len(todo)} row(s) to score in {csv_path}.  Type q at any prompt to save and stop.\n")
+print(f"\n{len(todo)} row(s) to score in {csv_path}.  Type q at any question to save and stop.")
 
-for n, r in enumerate(todo, start=1):
-    f = full[(r["engine"], r["model"], r["condition"])]
-    rag = r["condition"] == "rag"
-    print("=" * 100)
-    print(f"[{n}/{len(todo)}]  Engine {r['engine']} | {r['model']} | {r['condition'].upper()} | "
-          f"predicted RUL {r['pred_rul']} | true RUL {r['true_rul']}")
-    print("Key sensors: " + "; ".join(f"{s} ({d}) {dirn} {c:+.2f}"
-                                       for s, d, dirn, c in f["top_sensors"]))
-    if rag:
-        print("\nRETRIEVED PASSAGES (read these to judge relevance and citations):")
-        for i, (p, _, _) in enumerate(f["hits"], start=1):
-            print(f"\n  [{i}] {p['source']}, page {p['page']}")
-            print(wrap(p["text"]))
-    print("\nANSWER:")
-    print(textwrap.indent(r["final_answer"].strip(), "    "))
-    print()
+try:
+    for n, r in enumerate(todo, start=1):
+        try:
+            f = full[(r["engine"], r["model"], r["condition"])]
+            rag = r["condition"] == "rag"
+            pred = float(r["pred_rul"])
+            healthy = pred >= 100
 
-    if rag:
-        a = ask("Relevant passages (0-4)?", ["0", "1", "2", "3", "4"])
-        if a in ("q", "s"):
-            if a == "q":
-                break
-            continue
-        rel = a
-        a = ask("Citations supported (y / p / n)?", ["y", "p", "n"])
-        if a in ("q", "s"):
-            if a == "q":
-                break
-            continue
-        cite = {"y": "yes", "p": "partly", "n": "no"}[a]
-    else:
-        rel, cite = "n/a", "n/a"
+            # ---------------- the situation
+            line("=")
+            print(f"ROW {n} of {len(todo)}:  Engine {r['engine']}  ({r['model']}, "
+                  f"{'with RAG' if rag else 'no RAG'})")
+            line("=")
+            print(f"Predicted remaining life: {pred:.0f} cycles  ->  "
+                  + ("HEALTHY" if healthy else "CRITICAL" if pred < 30 else "WORN"))
+            print("Sensors that changed most: " + "; ".join(
+                f"{d} {dirn}" for _, d, dirn, _ in f["top_sensors"]))
+            print()
+            if healthy:
+                print("WHAT THIS ENGINE NEEDS: nothing urgent. The right advice is to keep\n"
+                      "monitoring it / routine checks.")
+            else:
+                print("WHAT THIS ENGINE NEEDS: it is wearing out. The right advice is to inspect\n"
+                      "the compressor or turbine (the parts these sensors measure).")
+            print("\nTHE ANSWER BEING SCORED:")
+            print(textwrap.indent(r["final_answer"].strip(), "    "))
 
-    acts = actions_of(r["final_answer"])
-    scores, stop = [], None
-    if acts:
-        for i, act in enumerate(acts, start=1):
-            a = ask(f"Action {i} \"{act[:70]}{'...' if len(act) > 70 else ''}\"  score (0/1/2)?",
-                    ["0", "1", "2"])
-            if a in ("q", "s"):
-                stop = a
-                break
-            scores.append(int(a))
-    else:
-        a = ask("No numbered actions (e.g. 'None beyond routine monitoring'). "
-                "Is that right for this engine? score (0/1/2)?", ["0", "1", "2"])
-        if a in ("q", "s"):
-            stop = a
-        else:
-            scores.append(int(a))
-    if stop == "q":
-        break
-    if stop == "s":
-        continue
+            # ---------------- question 1: passages, one at a time
+            rel = "n/a"
+            if rag:
+                print()
+                line()
+                print("PART 1 - THE PASSAGES. Read each one, then answer.")
+                print("  y = it is mainly about jet/turbine engine wear, efficiency or maintenance")
+                print("  n = it is mainly about something else (turboprops, faulty gauges/probes, other parts)")
+                count = 0
+                for i, (p, _, _) in enumerate(f["hits"], start=1):
+                    print(f"\n  Passage [{i}]  ({p['source']}, page {p['page']})")
+                    print(wrap(p["text"]))
+                    if ask(f"Is passage [{i}] mainly about engine wear or maintenance? (y/n)",
+                           ["y", "n"]) == "y":
+                        count += 1
+                rel = str(count)
 
-    note = input("Notes (optional, press Enter to skip)? ").strip()
-    r["MANUAL_relevant_passages_0to4"] = rel
-    r["MANUAL_citations_supported_yes_no_partly"] = cite
-    r["MANUAL_action_quality_0to2"] = f"{sum(scores) / len(scores):.2f}"
-    r["MANUAL_notes"] = (f"actions {scores}" + (f"; {note}" if note else ""))
-    save()
-    print(f"Saved: relevance {rel}, citations {cite}, action quality "
-          f"{r['MANUAL_action_quality_0to2']} (actions {scores})\n")
+            # ---------------- questions 2 and 3: each action, next to what it cites
+            acts = actions_of(r["final_answer"])
+            print()
+            line()
+            print("PART 2 - THE ACTIONS. For each action:")
+            if rag:
+                print("  First: can you find the action's idea in the passage it cites? (shown under it)")
+            print("  Then:  g = good   (" + ("monitoring / routine checks" if healthy else
+                                         "inspect the compressor or turbine") + ")")
+            print("         v = vague  (" + ("inspect for wear: cautious, more than needed" if healthy
+                                           else "just 'monitor', 'analyse', 'consult the manual'") + ")")
+            print("         w = wrong  (a part the sensors don't point to, gauges/probes"
+                  + (", or urgent repairs" if healthy else "") + ")")
+            quality, cites = [], []
+            if not acts:
+                print("\n  The answer gives no numbered actions (e.g. 'None beyond routine monitoring').")
+                a = ask("Is that the right advice for this engine? g / v / w", ["g", "v", "w"])
+                quality.append({"g": 2, "v": 1, "w": 0}[a])
+            for i, act in enumerate(acts, start=1):
+                print(f"\n  ACTION {i}: {act}")
+                refs = [int(x) for x in re.findall(r"\[(\d)\]", act)] if rag else []
+                if rag and refs:
+                    for k in refs:
+                        if 1 <= k <= len(f["hits"]):
+                            p = f["hits"][k - 1][0]
+                            print(f"    It cites [{k}] ({p['source']}, page {p['page']}):")
+                            print(wrap(p["text"], indent="        "))
+                    cites.append(ask("Can you find this action's idea in the cited passage? (y/n)",
+                                     ["y", "n"]) == "y")
+                elif rag:
+                    print("    (no citation given)")
+                    cites.append(False)
+                a = ask("Is this action g (good), v (vague) or w (wrong) for this engine?",
+                        ["g", "v", "w"])
+                quality.append({"g": 2, "v": 1, "w": 0}[a])
+
+            if rag and cites:
+                cite = "yes" if all(cites) else "no" if not any(cites) else "partly"
+            else:
+                cite = "n/a"
+
+            note = input("  >> Any note? (optional, press Enter to skip) ").strip()
+            r["MANUAL_relevant_passages_0to4"] = rel
+            r["MANUAL_citations_supported_yes_no_partly"] = cite
+            r["MANUAL_action_quality_0to2"] = f"{sum(quality) / len(quality):.2f}"
+            r["MANUAL_notes"] = f"actions {quality}" + (f"; {note}" if note else "")
+            save()
+            print(f"\n  SAVED -> relevant passages {rel}/4 | citations {cite} | "
+                  f"action quality {r['MANUAL_action_quality_0to2']} (actions {quality})\n")
+        except Skip:
+            print("  Skipped this row.\n")
+except Stop:
+    pass
 
 save()
-done = sum(scored(r) for r in rows)
-print(f"\nStopped. {done} of {len(rows)} rows scored in {csv_path}. Run again to continue.")
+print(f"\nStopped. {sum(scored(r) for r in rows)} of {len(rows)} rows scored in {csv_path}. "
+      f"Run again to continue.")
