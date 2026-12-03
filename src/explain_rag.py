@@ -1,4 +1,4 @@
-"""Step 5b: explain an LSTM prediction with RAG, a guardrail, and a choice of LLM.
+"""Explain an LSTM prediction with RAG, a guardrail, and a choice of LLM.
 
 Run from the project root:
     python src/explain_rag.py 34                       RAG explanation (mistral, guardrail on)

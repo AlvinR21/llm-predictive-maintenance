@@ -1,4 +1,4 @@
-"""Step 4: connect the LSTM to Mistral (no RAG yet).
+"""Connect the LSTM to Mistral (no RAG yet).
 
 Run from the project root:  python src/explain_basic.py            (engine 1)
                             python src/explain_basic.py 34         (any test engine 1-100)

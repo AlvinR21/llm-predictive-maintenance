@@ -1,4 +1,4 @@
-"""Step 6: evaluate the explanation pipeline over several engines and setups.
+"""Evaluate the explanation pipeline over several engines and setups.
 
 Run from the project root:
     python src/evaluate.py                                  10 engines, mistral + llama3.1

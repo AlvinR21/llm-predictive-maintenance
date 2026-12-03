@@ -1,4 +1,4 @@
-"""Step 5a: build the RAG knowledge index (run once, or again after adding documents).
+"""Build the RAG knowledge index (run once, or again after adding documents).
 
 Run from the project root:  python src/build_index.py
 Reads every PDF in data/knowledge/, writes data/index/ (FAISS index + passages).

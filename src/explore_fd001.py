@@ -1,4 +1,4 @@
-"""Step 1: load and explore C-MAPSS FD001.
+"""Load and explore C-MAPSS FD001.
 
 Run from the project root:  python src/explore_fd001.py
 Expects train_FD001.txt, test_FD001.txt and RUL_FD001.txt in data/raw/

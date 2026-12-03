@@ -1,4 +1,4 @@
-"""Step 7: Streamlit interface for the LLM-augmented predictive maintenance system.
+"""Streamlit interface for the LLM-augmented predictive maintenance system.
 
 Run from the project root:   streamlit run src/app.py
 It opens in your browser at http://localhost:8501

@@ -1,4 +1,4 @@
-"""Step 3: train a baseline LSTM to predict RUL on C-MAPSS FD001.
+"""Train a baseline LSTM to predict RUL on C-MAPSS FD001.
 
 Run from the project root:  python src/train_lstm.py
 Needs data/processed/fd001_windows.npz from preprocess_fd001.py

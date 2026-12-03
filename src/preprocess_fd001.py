@@ -1,4 +1,4 @@
-"""Step 2: prepare C-MAPSS FD001 for the LSTM.
+"""Prepare C-MAPSS FD001 for the LSTM.
 
 Run from the project root:  python src/preprocess_fd001.py
 Reads data/raw/, writes data/processed/fd001_windows.npz
@@ -42,7 +42,7 @@ test = load("test_FD001.txt")
 rul_test = pd.read_csv(RAW / "RUL_FD001.txt", header=None)[0].to_numpy()
 
 # ---- 1. Feature selection ----
-# Flat columns found in step 1, plus op1/op2: FD001 runs at a single operating
+# Flat columns found in explore_fd001.py, plus op1/op2: FD001 runs at a single operating
 # condition, so these settings are essentially noise here.
 DROP = ["op1", "op2", "op3", "s1", "s5", "s10", "s16", "s18", "s19"]
 
