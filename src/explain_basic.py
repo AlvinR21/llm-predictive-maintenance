@@ -5,7 +5,7 @@ Run from the project root:  python src/explain_basic.py            (engine 1)
 
 This is the "LLM-only" baseline: Mistral explains the LSTM's prediction using
 only the numbers we give it, with no retrieved documents. Later we add RAG and
-compare the two, which gives you an evaluation for the dissertation.
+compare the two, which gives an evaluation.
 
 Needs: Ollama running with the mistral model, and `pip install ollama`.
 """
