@@ -237,7 +237,7 @@ KEY SENSORS:
 ACTIONS:
 1. Inspect the compressor section for damage, as indicated by the falling LPT coolant bleed, [1].
 2. Check the engine's main bearings for wear, as suggested by the falling LPT coolant bleed, [1].
-3. Consider replacing the turbine, as suggested by the rising static pressure at HPC outlet, [2].",2,partly,0.67,"actions [2, 0, 0]; Turbine replacement too drastic and supported, bearings is not in data."
+3. Consider replacing the turbine, as suggested by the rising static pressure at HPC outlet, [2].",2,partly,0.67,"actions [2, 0, 0]; Turbine replacement too drastic and unsupported, bearings is not in data."
 51,mistral,llm_only,114.0,101.7,12.3,s15 rising; s7 falling; s4 falling,,3,0,0," STATUS: The engine is currently in a healthy state, with no clear degradation yet.
 
 KEY SENSORS:
@@ -283,7 +283,7 @@ KEY SENSORS:
 ACTIONS:
 1. Monitor engine performance closely, as increased compressor efficiency can be a sign of initial wear. [2]
 2. Check the engine's fuel flow and efficiency, as decreased compressor efficiency can be a sign of wear. [2]
-3. Inspect the turbine components, as decreased turbine efficiency can be a sign of wear. [3]",2,partly,1.67,"actions [2, 2, 1]; Action 1 misreads passage; action 3 reason not in passage, then Enter."
+3. Inspect the turbine components, as decreased turbine efficiency can be a sign of wear. [3]",2,partly,1.67,"actions [2, 2, 1]; Action 1 misreads passage; action 3 reason not in passage."
 60,mistral,llm_only,100.0,115.6,15.6,s20 falling; s17 rising; s12 falling,,3,0,0," STATUS: The engine is currently in a healthy state, with no clear degradation yet.
 
 KEY SENSORS:
