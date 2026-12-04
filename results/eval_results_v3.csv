@@ -46,7 +46,7 @@ KEY SENSORS:
 ACTIONS:
 1. Monitor engine performance closely, as excessive EGT can reduce turbine component life. [1]
 2. Check for any signs of turbine damage or loss of turbine efficiency, as this can be a sign of more serious issues. [2]
-3. Verify that the engine is properly trimmed, as an out-of-trim engine can cause a range of problems, including low rpm, exhaust gas temperature, and fuel flow. [2]",,,,
+3. Verify that the engine is properly trimmed, as an out-of-trim engine can cause a range of problems, including low rpm, exhaust gas temperature, and fuel flow. [2]",3,yes,1.00,"actions [2, 1, 0]; trim check not supported by sensors."
 12,mistral,llm_only,124.0,106.7,17.3,s20 falling; s15 rising; s2 falling,,3,0,0," STATUS: The engine is currently in a healthy state, with no clear degradation yet.
 
 KEY SENSORS:
@@ -93,7 +93,7 @@ KEY SENSORS:
 ACTIONS:
 1. Monitor engine performance closely, as excessive wear can reduce turbine component life. [1]
 2. Check the engine's main bearings for any signs of damage, as this can cause engine performance issues. [2]
-3. Verify that the engine is properly trimmed, as an out-of-trim engine can cause low rpm, exhaust gas temperature, and fuel flow. [2]",,,,
+3. Verify that the engine is properly trimmed, as an out-of-trim engine can cause low rpm, exhaust gas temperature, and fuel flow. [2]",3,partly,0.67,"actions [2, 0, 0]; Bearings and trim not supported action 1 changed EGT to wear."
 34,mistral,llm_only,7.0,6.0,1.0,s12 falling; s11 rising; s3 rising,,3,0,0," STATUS: The engine is in a CRITICAL state, with failure imminent.
 
 KEY SENSORS:
@@ -141,7 +141,7 @@ KEY SENSORS:
 ACTIONS:
 1. Inspect the engine's compressor section for signs of damage, as indicated by the falling fuel flow ratio, [1].
 2. Check the engine's main bearings for wear, as excessive wear can cause engine performance degradation, [2].
-3. Monitor the engine's exhaust gas temperature, as excess EGT can reduce turbine component life, [2].",,,,
+3. Monitor the engine's exhaust gas temperature, as excess EGT can reduce turbine component life, [2].",3,partly,1.00,"actions [2, 0, 1]; Bearing cites wrong passage, monitoring too weak for critical engine."
 41,mistral,llm_only,18.0,23.7,5.7,s7 falling; s4 rising; s11 rising,,3,0,0," STATUS: The engine is in a CRITICAL state, with failure imminent.
 
 KEY SENSORS:
@@ -189,7 +189,7 @@ KEY SENSORS:
 ACTIONS:
 1. Inspect the compressor section for damage, as suggested by [1].
 2. Check the engine's main bearings for wear, as suggested by [1].
-3. Monitor the engine's fan and core speeds, as excessive wear can be modeled by variations in flow and efficiencies, as mentioned in [3].",,,,
+3. Monitor the engine's fan and core speeds, as excessive wear can be modeled by variations in flow and efficiencies, as mentioned in [3].",2,yes,1.00,"actions [2, 0, 1]; Bearings from table not supported, monitoring is too weak for critical engine."
 50,mistral,llm_only,79.0,95.5,16.5,s15 rising; s21 falling; s11 rising,,3,0,0," STATUS: The engine is DEGRADING, with clear wear developing. Recommend planned maintenance soon.
 
 KEY SENSORS:
@@ -237,7 +237,7 @@ KEY SENSORS:
 ACTIONS:
 1. Inspect the compressor section for damage, as indicated by the falling LPT coolant bleed, [1].
 2. Check the engine's main bearings for wear, as suggested by the falling LPT coolant bleed, [1].
-3. Consider replacing the turbine, as suggested by the rising static pressure at HPC outlet, [2].",,,,
+3. Consider replacing the turbine, as suggested by the rising static pressure at HPC outlet, [2].",2,partly,0.67,"actions [2, 0, 0]; Turbine replacement too drastic and supported, bearings is not in data."
 51,mistral,llm_only,114.0,101.7,12.3,s15 rising; s7 falling; s4 falling,,3,0,0," STATUS: The engine is currently in a healthy state, with no clear degradation yet.
 
 KEY SENSORS:
@@ -283,7 +283,7 @@ KEY SENSORS:
 ACTIONS:
 1. Monitor engine performance closely, as increased compressor efficiency can be a sign of initial wear. [2]
 2. Check the engine's fuel flow and efficiency, as decreased compressor efficiency can be a sign of wear. [2]
-3. Inspect the turbine components, as decreased turbine efficiency can be a sign of wear. [3]",,,,
+3. Inspect the turbine components, as decreased turbine efficiency can be a sign of wear. [3]",2,partly,1.67,"actions [2, 2, 1]; Action 1 misreads passage; action 3 reason not in passage, then Enter."
 60,mistral,llm_only,100.0,115.6,15.6,s20 falling; s17 rising; s12 falling,,3,0,0," STATUS: The engine is currently in a healthy state, with no clear degradation yet.
 
 KEY SENSORS:
@@ -331,7 +331,7 @@ KEY SENSORS:
 ACTIONS:
 1. Monitor engine temperature and pressure closely, as indicated by the rising bleed enthalpy (s17) and falling HPT coolant bleed (s20). [2]
 2. Check for any changes in engine efficiency, as suggested by the falling ratio of fuel flow to Ps30 (s12). [1]
-3. Perform routine inspections to ensure that the engine is operating within normal parameters, as recommended by the maintenance guidelines. [3]",,,,
+3. Perform routine inspections to ensure that the engine is operating within normal parameters, as recommended by the maintenance guidelines. [3]",2,partly,2.00,"actions [2, 2, 2]; Good advice but 2 to of 3 citations don't support it."
 62,mistral,llm_only,54.0,40.4,13.6,s21 falling; s3 rising; s20 falling,,3,0,0," STATUS: The engine is degrading, with clear wear developing. Planned maintenance is recommended soon.
 
 KEY SENSORS:
@@ -375,7 +375,7 @@ KEY SENSORS:
 ACTIONS:
 1. Plan maintenance to address the increasing turbine component wear, as excessive EGT can cause premature engine wear and deterioration. [2]
 2. Inspect the LPT coolant bleed system to identify the cause of the falling W32 reading, as this may indicate loss of compressor efficiency. [1]
-3. Monitor the engine's operating temperature and speed to prevent excessive EGT and engine speed, which can cause premature engine wear and failure. [2]",,,,
+3. Monitor the engine's operating temperature and speed to prevent excessive EGT and engine speed, which can cause premature engine wear and failure. [2]",3,partly,1.33,"actions [1, 2, 1]; Action 2 cites sensor list only."
 73,mistral,llm_only,125.0,103.4,21.6,s20 falling; s2 rising; s15 rising,,2,0,0," STATUS: The engine is currently in a healthy state, with no clear degradation yet, as indicated by the remaining useful life prediction of 103 cycles.
 
 KEY SENSORS:
@@ -423,7 +423,7 @@ KEY SENSORS:
 ACTIONS:
 1. Monitor engine temperature and power consumption closely, as indicated by rising s2 and s15 values. [1]
 2. Investigate potential loss of compressor or turbine efficiency, as suggested by falling s20 value. [2]
-3. Perform routine maintenance and inspections to ensure engine is properly trimmed and aligned. [2]",,,,
+3. Perform routine maintenance and inspections to ensure engine is properly trimmed and aligned. [2]",3,partly,1.33,"actions [2, 1, 1]"
 90,mistral,llm_only,28.0,32.1,4.1,s11 rising; s21 falling; s20 falling,,3,0,0," STATUS: The engine is degrading, with clear wear development. Planned maintenance is recommended soon.
 
 KEY SENSORS:
@@ -469,4 +469,4 @@ KEY SENSORS:
 ACTIONS:
 1. Inspect the engine's main bearings for wear or damage [2].
 2. Check the engine's compressor section for any signs of damage [2].
-3. Monitor the engine's overall performance and consider replacing the turbine if damage is suspected [2].",,,,
+3. Monitor the engine's overall performance and consider replacing the turbine if damage is suspected [2].",3,partly,1.00,"actions [0, 2, 1]; Bearings again from table, compressor check good."
