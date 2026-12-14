@@ -60,7 +60,7 @@ The dataset, knowledge documents, model weights and FAISS index are not in this 
 
 ## Status
 
-Phases 1 and 2 are done and the Streamlit interface is built. Still to do: manual scoring of the evaluation answers and the dissertation write up.
+This project is complete.
 
 ## Reference
 
