@@ -2,7 +2,7 @@
 
 A hybrid system that predicts how long a turbofan engine has left before it fails, then uses a local open-source LLM, grounded in maintenance documents, to explain the prediction and suggest what to do.
 
-This is my BSc (Hons) Computer Science final-year project at the University of West London (submission January 2027).
+This is my BSc (Hons) Computer Science final-year project at the University of West London
 
 ## What it does
 
