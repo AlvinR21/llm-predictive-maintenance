@@ -4,7 +4,7 @@ Run from the project root:  python src/explain_basic.py            (engine 1)
                             python src/explain_basic.py 34         (any test engine 1-100)
 
 This is the "LLM-only" baseline: Mistral explains the LSTM's prediction using
-only the numbers we give it, with no retrieved documents. Later we add RAG and
+only the numbers we give it, with no retrieved documents. Later I add RAG and
 compare the two, which gives an evaluation.
 
 Needs: Ollama running with the mistral model, and `pip install ollama`.
