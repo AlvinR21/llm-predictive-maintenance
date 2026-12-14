@@ -3,13 +3,13 @@
 Run from the project root:
     python src/evaluate.py                                  10 engines, mistral + llama3.1
     python src/evaluate.py --models mistral                 one model only
-    python src/evaluate.py --engines 34,80,12               your own engine list
+    python src/evaluate.py --engines 34,80,12               Engine list
     python src/evaluate.py --tag v2                         name this run (default: date-time)
 
 For every engine x model x condition (LLM-only, RAG) it records the prediction,
 retrieved passages, the answer before and after the guardrail, and two automatic
 scores. It writes:
-    results/eval_results_<tag>.csv  one row per run, with EMPTY columns for your manual scores
+    results/eval_results_<tag>.csv  one row per run, with EMPTY columns for a manual scores
     results/eval_full_<tag>.json    everything, including full answers and prompts
 Each run gets its own files, so earlier results are never overwritten.
 
