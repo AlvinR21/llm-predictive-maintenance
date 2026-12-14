@@ -1,7 +1,7 @@
 """Streamlit interface for the LLM-augmented predictive maintenance system.
 
 Run from the project root:   streamlit run src/app.py
-It opens in your browser at http://localhost:8501
+It opens on a browser at http://localhost:8501
 
 Needs everything from earlier steps (processed data, LSTM model, FAISS index) and
 Ollama running with the chosen model(s). Reuses all logic from explain_rag.py, so the
